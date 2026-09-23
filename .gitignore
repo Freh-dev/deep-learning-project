@@ -1,0 +1,14 @@
+
+# Skip huge model files
+reports/bert_results/checkpoint-34/optimizer.pt
+reports/bert_results/checkpoint-34/model.safetensors
+
+# Skip entire checkpoint folder
+reports/bert_results/checkpoint-34/
+
+# Skip all model weight formats
+*.pt
+*.safetensors
+
+
+
