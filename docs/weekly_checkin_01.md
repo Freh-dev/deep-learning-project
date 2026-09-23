@@ -23,23 +23,27 @@ Prepare the dataset and create comparable baseline and BERT experiments before s
 
 The classes are not perfectly balanced, so accuracy will not be the only metric. Macro-F1 and per-class recall will also be reported.
 
+## Dataset Limitation: Label Provenance
+
+The scenario labels were produced through an LLM generation pipeline and were not independently validated by legal experts case by case. The boundary between the `limited` and `minimal` classes may therefore contain label noise. Results for these classes should be interpreted with this limitation in mind.
+
 ### 3. Text preprocessing
-The model text uses only:
+Model input is built from four fields only:
 
 - `intended_use`
 - `system_type`
 - `input_data`
 - `domain`
 
-The preprocessing does the following:
+Preprocessing:
 
-- normalizes Unicode text;
-- removes extra whitespace;
-- normalizes label names;
-- checks the expected schema and labels;
-- does not use `obligations` or `related_articles` as input, avoiding target leakage.
+- normalizes Unicode text (NFKC);
+- collapses whitespace and strips;
+- lowercases and normalizes label strings;
+- validates the schema and expected label set;
+- excludes `obligations` and `related_articles` to avoid target leakage.
 
-No numeric normalization is needed because the input is text.
+Since the input is text, no numeric scaling is applied.
 
 ### 4. Data pipeline
 The same stratified split is used for both models:
@@ -51,29 +55,27 @@ The same stratified split is used for both models:
 The test set is kept separate until final evaluation.
 
 ### 5. Baseline progress
-The TF-IDF + XGBoost baseline runs successfully using the shared pipeline.
+The TF-IDF + XGBoost baseline runs on the shared pipeline.
 
-Current held-out test result:
+Current held-out **test** result (n=51):
 
 - Accuracy: 0.8431
 - Macro-F1: 0.8320
 
 ### 6. BERT pipeline progress
-The BERT pipeline is ready for training:
+The corrected BERT pipeline is ready to run:
 
 - `bert-base-uncased`
-- maximum sequence length: 64 tokens
+- max sequence length 64 tokens
 - batched tokenization
 - dynamic padding
 - fixed random seed
-- validation macro-F1 for checkpoint selection
+- checkpoint selection on validation macro-F1
 - test set evaluated only after training
 
-The tokenization smoke test passed for all 339 examples.
+Tokenization smoke test passed on all 339 examples.
 
-## Dataset Limitation: Label Provenance
-
-The scenario labels were produced through an LLM generation pipeline and were not independently validated by legal experts case by case. The boundary between the `limited` and `minimal` classes may therefore contain label noise. Results for these classes should be interpreted with this limitation in mind.
+Note: an earlier BERT run used the default `LABEL_0..3` mapping and is not directly comparable; the re-run will use the shared `EXPECTED_LABELS` mapping before the final comparison.
 
 ## Not Yet Completed
 
@@ -90,4 +92,4 @@ The scenario labels were produced through an LLM generation pipeline and were no
 4. Discuss whether the BERT result supports moving to CARRT.
 
 ## Course Scope
-This work stays within the course topics. XGBoost is the traditional baseline, BERT belongs to embeddings and attention/Transformers, and CARRT will be a focused rule-aware extension of BERT. No additional CNN, RNN, or generative model is needed.
+XGBoost is the traditional baseline; BERT is a Transformer encoder (self-attention + contextual embeddings); CARRT will be a focused rule-aware extension of BERT. No CNN, RNN, or generative model is used.

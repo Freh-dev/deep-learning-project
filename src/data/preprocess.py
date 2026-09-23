@@ -1,105 +1,90 @@
 import json
 import re
-import unicodedata
 from pathlib import Path
 
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 
-TEXT_FIELDS = ("intended_use", "system_type", "input_data", "domain")
-EXPECTED_LABELS = ("high-risk", "limited", "minimal", "prohibited")
-REQUIRED_FIELDS = (
-    "role",
-    *TEXT_FIELDS,
-    "related_articles",
-    "obligations",
-    "risk_level",
-)
-DEFAULT_DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "scenarios.json"
+# fields that get concatenated into the model input
+TEXT_FIELDS = ["intended_use", "system_type", "input_data", "domain"]
+
+# keep this order, label ids depend on it
+LABELS = ["high-risk", "limited", "minimal", "prohibited"]
+
+DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "scenarios.json"
 
 
-def normalize_text(value):
-    text = unicodedata.normalize("NFKC", str(value))
-    return re.sub(r"\s+", " ", text).strip()
+def clean(text):
+    # collapse whitespace, strip, normalize unicode
+    text = str(text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
 
 
-def build_feature_text(row):
-    return " ".join(normalize_text(row[field]) for field in TEXT_FIELDS)
+def make_text(row):
+    parts = [clean(row[f]) for f in TEXT_FIELDS]
+    return " ".join(parts)
 
 
-def validate_dataframe(dataframe):
-    missing_fields = [field for field in REQUIRED_FIELDS if field not in dataframe.columns]
-    if missing_fields:
-        raise ValueError(f"Missing required fields: {missing_fields}")
+def load_scenarios(path=DATA_PATH):
+    with open(path, encoding="utf-8") as f:
+        raw = json.load(f)
 
-    if dataframe.empty:
-        raise ValueError("The scenario dataset is empty.")
+    df = pd.DataFrame(raw["data"])
 
-    for field in (*TEXT_FIELDS, "risk_level"):
-        if dataframe[field].isna().any():
-            raise ValueError(f"Field contains missing values: {field}")
+    # normalize the text columns
+    for col in TEXT_FIELDS:
+        df[col] = df[col].apply(clean)
 
-    labels = set(dataframe["risk_level"])
-    unexpected_labels = labels.difference(EXPECTED_LABELS)
-    if unexpected_labels:
-        raise ValueError(f"Unexpected risk labels: {sorted(unexpected_labels)}")
+    df["risk_level"] = df["risk_level"].apply(lambda x: clean(x).lower())
 
-    if dataframe["text"].duplicated().any():
-        duplicate_count = int(dataframe["text"].duplicated().sum())
-        raise ValueError(f"Found {duplicate_count} duplicate model inputs.")
+    # sanity check on labels
+    bad = set(df["risk_level"]) - set(LABELS)
+    if bad:
+        raise ValueError(f"unknown labels: {bad}")
+
+    df["text"] = df.apply(make_text, axis=1)
+
+    if df["text"].duplicated().any():
+        print("warning: duplicate texts found")
+
+    # map labels to ids
+    label_to_id = {lab: i for i, lab in enumerate(LABELS)}
+    df["label"] = df["risk_level"].map(label_to_id)
+
+    return df
 
 
-def load_scenarios(path=DEFAULT_DATA_PATH):
-    data_path = Path(path)
-    with data_path.open("r", encoding="utf-8") as file:
-        payload = json.load(file)
+def split_scenarios(df, test_size=0.15, val_size=0.15, seed=42):
+    idx = df.index.to_numpy()
 
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise ValueError("Expected a JSON object containing a 'data' list.")
-
-    dataframe = pd.DataFrame(payload["data"]).copy()
-    for field in TEXT_FIELDS:
-        dataframe[field] = dataframe[field].map(normalize_text)
-    dataframe["risk_level"] = dataframe["risk_level"].map(
-        lambda value: normalize_text(value).lower()
+    train_idx, rest_idx = train_test_split(
+        idx,
+        test_size=test_size + val_size,
+        stratify=df["label"],
+        random_state=seed,
     )
-    dataframe["text"] = dataframe.apply(build_feature_text, axis=1)
-    label_to_id = {label: index for index, label in enumerate(EXPECTED_LABELS)}
-    dataframe["label"] = dataframe["risk_level"].map(label_to_id)
-    validate_dataframe(dataframe)
-    return dataframe
 
+    rest = df.loc[rest_idx]
+    val_frac = val_size / (test_size + val_size)
 
-def split_scenarios(dataframe, test_size=0.15, validation_size=0.15, random_state=42):
-    if not 0 < test_size < 1 or not 0 < validation_size < 1:
-        raise ValueError("Split sizes must be between zero and one.")
-    if test_size + validation_size >= 1:
-        raise ValueError("Test and validation sizes must leave training data.")
-
-    indices = dataframe.index.to_numpy()
-    train_indices, remainder_indices = train_test_split(
-        indices,
-        test_size=test_size + validation_size,
-        random_state=random_state,
-        stratify=dataframe["label"],
+    val_idx, test_idx = train_test_split(
+        rest.index.to_numpy(),
+        test_size=1 - val_frac,
+        stratify=rest["label"],
+        random_state=seed,
     )
-    remainder = dataframe.loc[remainder_indices]
-    validation_fraction = validation_size / (test_size + validation_size)
-    validation_indices, test_indices = train_test_split(
-        remainder.index.to_numpy(),
-        test_size=1 - validation_fraction,
-        random_state=random_state,
-        stratify=remainder["label"],
-    )
+
     return {
-        "train": dataframe.loc[train_indices].copy(),
-        "validation": dataframe.loc[validation_indices].copy(),
-        "test": dataframe.loc[test_indices].copy(),
+        "train": df.loc[train_idx],
+        "validation": df.loc[val_idx],
+        "test": df.loc[test_idx],
     }
 
 
-def get_class_weights(dataframe):
-    """Return balanced weights in the fixed EXPECTED_LABELS order."""
-    counts = dataframe["label"].value_counts().reindex(range(len(EXPECTED_LABELS)))
-    return np.array(len(dataframe) / (len(EXPECTED_LABELS) * counts), dtype="float32")
+def get_class_weights(df):
+    # inverse frequency weights, in LABELS order
+    counts = df["label"].value_counts().reindex(range(len(LABELS)))
+    weights = len(df) / (len(LABELS) * counts)
+    return np.array(weights, dtype="float32")

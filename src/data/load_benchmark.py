@@ -2,9 +2,11 @@ from src.data.preprocess import load_scenarios, split_scenarios
 
 
 if __name__ == "__main__":
-    scenarios = load_scenarios()
-    splits = split_scenarios(scenarios)
-    print(f"Loaded {len(scenarios)} validated scenarios.")
-    print(scenarios["risk_level"].value_counts().sort_index())
-    for name, split in splits.items():
-        print(f"{name}: {len(split)} rows")
+    df = load_scenarios()
+    splits = split_scenarios(df)
+
+    print("total scenarios:", len(df))
+    print(df["risk_level"].value_counts())
+
+    for name, part in splits.items():
+        print(name, len(part))

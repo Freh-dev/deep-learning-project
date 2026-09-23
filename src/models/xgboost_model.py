@@ -2,25 +2,31 @@ import json
 from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import accuracy_score, classification_report, f1_score
+from sklearn.metrics import accuracy_score, f1_score, classification_report
 from xgboost import XGBClassifier
 
-from src.data.preprocess import EXPECTED_LABELS, get_class_weights, load_scenarios, split_scenarios
+from src.data.preprocess import LABELS, get_class_weights, load_scenarios, split_scenarios
 
 
 def train_baseline(output_dir="results/xgboost"):
     splits = split_scenarios(load_scenarios())
-    vectorizer = TfidfVectorizer(
+
+    vec = TfidfVectorizer(
         max_features=5000,
         ngram_range=(1, 2),
         stop_words="english",
-        lowercase=True,
     )
-    train_features = vectorizer.fit_transform(splits["train"]["text"])
+
+    X_train = vec.fit_transform(splits["train"]["text"])
+    y_train = splits["train"]["label"]
+
+    # balance the classes with sample weights
+    weights = get_class_weights(splits["train"])
+    sample_weights = y_train.map(dict(enumerate(weights))).to_numpy()
 
     model = XGBClassifier(
         objective="multi:softprob",
-        num_class=len(EXPECTED_LABELS),
+        num_class=len(LABELS),
         n_estimators=200,
         max_depth=4,
         learning_rate=0.05,
@@ -28,40 +34,35 @@ def train_baseline(output_dir="results/xgboost"):
         random_state=42,
         n_jobs=1,
     )
-    class_weights = get_class_weights(splits["train"])
-    sample_weights = splits["train"]["label"].map(
-        dict(enumerate(class_weights))
-    ).to_numpy()
-    model.fit(
-        train_features,
-        splits["train"]["label"],
-        sample_weight=sample_weights,
-    )
+    model.fit(X_train, y_train, sample_weight=sample_weights)
 
-    output_path = Path(output_dir)
-    output_path.mkdir(parents=True, exist_ok=True)
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
     metrics = {}
-    for split_name in ("validation", "test"):
-        split = splits[split_name]
-        predictions = model.predict(vectorizer.transform(split["text"])).astype(int)
-        metrics[split_name] = {
-            "accuracy": accuracy_score(split["label"], predictions),
+    for name in ("validation", "test"):
+        split = splits[name]
+        preds = model.predict(vec.transform(split["text"])).astype(int)
+        metrics[name] = {
+            "accuracy": accuracy_score(split["label"], preds),
             "macro_f1": f1_score(
-                split["label"], predictions, average="macro", labels=range(len(EXPECTED_LABELS))
+                split["label"], preds,
+                average="macro",
+                labels=range(len(LABELS)),
             ),
             "classification_report": classification_report(
-                split["label"],
-                predictions,
-                labels=range(len(EXPECTED_LABELS)),
-                target_names=EXPECTED_LABELS,
+                split["label"], preds,
+                labels=range(len(LABELS)),
+                target_names=LABELS,
                 output_dict=True,
                 zero_division=0,
             ),
         }
 
-    with (output_path / "metrics.json").open("w", encoding="utf-8") as file:
-        json.dump(metrics, file, indent=2)
-    print("Class weights:", dict(zip(EXPECTED_LABELS, class_weights.round(3))))
+    with open(out_path / "metrics.json", "w") as f:
+        json.dump(metrics, f, indent=2)
+
+    print("weights:", dict(zip(LABELS, weights.round(3))))
     print(json.dumps(metrics, indent=2))
     return metrics
 
