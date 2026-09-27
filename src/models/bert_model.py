@@ -1,7 +1,12 @@
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+
 import argparse
 import json
 import random
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -78,7 +83,7 @@ def train_bert(output_dir="results/bert", model_name=MODEL_NAME,
                max_len=MAX_LEN, seed=SEED):
     fix_seed(seed)
 
-    splits = split_scenarios(load_scenarios(), random_state=seed)
+    splits = split_scenarios(load_scenarios(), seed=seed)
     weights = get_class_weights(splits["train"])
 
     label_to_id = {lab: i for i, lab in enumerate(LABELS)}
@@ -101,7 +106,7 @@ def train_bert(output_dir="results/bert", model_name=MODEL_NAME,
         learning_rate=2e-5,
         per_device_train_batch_size=8,
         per_device_eval_batch_size=8,
-        warmup_ratio=0.1,
+        #warmup_ratio=0.1,
         weight_decay=0.01,
         logging_steps=10,
         eval_strategy="epoch",
@@ -167,12 +172,28 @@ def main():
 
     if args.tokenize_only:
         tok = AutoTokenizer.from_pretrained(args.model_name)
-        splits = split_scenarios(load_scenarios(), random_state=args.seed)
+        splits = split_scenarios(load_scenarios(), seed=args.seed)
         tokenized = tokenize(tok, splits, args.max_length)
         print({k: len(v) for k, v in tokenized.items()})
     else:
         train_bert(args.output_dir, args.model_name, args.max_length, args.seed)
 
+def print_results_table(metrics):
+    print("\n=== BERT Results ===\n")
 
+    header = f"{'Split':<15} {'Accuracy':<12} {'Macro F1':<12}"
+    print(header)
+    print("-" * len(header))
+
+    test = metrics["test"]
+
+    print(
+        f"{'test':<15} "
+        f"{test['test_accuracy']:<12.4f} "
+        f"{test['test_macro_f1']:<12.4f}"
+    )
+
+    print()
 if __name__ == "__main__":
-    main()
+    metrics = train_bert()
+    print_results_table(metrics)

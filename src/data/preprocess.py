@@ -12,6 +12,9 @@ TEXT_FIELDS = ["intended_use", "system_type", "input_data", "domain"]
 # keep this order, label ids depend on it
 LABELS = ["high-risk", "limited", "minimal", "prohibited"]
 
+# added for notebook compatibility
+EXPECTED_LABELS = LABELS
+
 DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "scenarios.json"
 
 

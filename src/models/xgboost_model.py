@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+# Add project root to PYTHONPATH
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
 import json
 from pathlib import Path
 
@@ -20,7 +27,7 @@ def train_baseline(output_dir="results/xgboost"):
     X_train = vec.fit_transform(splits["train"]["text"])
     y_train = splits["train"]["label"]
 
-    # balance the classes with sample weights
+    # Balance the classes with sample weights
     weights = get_class_weights(splits["train"])
     sample_weights = y_train.map(dict(enumerate(weights))).to_numpy()
 
@@ -36,9 +43,33 @@ def train_baseline(output_dir="results/xgboost"):
     )
     model.fit(X_train, y_train, sample_weight=sample_weights)
 
+   # Create output directory
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    # Save baseline configuration
+    config = {
+        "vectorizer": {
+            "type": "TF-IDF",
+            "max_features": 5000,
+            "ngram_range": [1, 2],
+            "stop_words": "english"
+        },
+        "model": {
+            "type": "XGBoost",
+            "n_estimators": 200,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "objective": "multi:softprob",
+            "eval_metric": "mlogloss",
+            "random_state": 42
+        }
+    }
+
+    with open(out_path / "config.json", "w") as f:
+        json.dump(config, f, indent=2)
+
+    # Evaluate validation and test sets 
     metrics = {}
     for name in ("validation", "test"):
         split = splits[name]
@@ -64,8 +95,25 @@ def train_baseline(output_dir="results/xgboost"):
 
     print("weights:", dict(zip(LABELS, weights.round(3))))
     print(json.dumps(metrics, indent=2))
+    
     return metrics
 
 
+def print_results_table(metrics):
+    print("\n=== Baseline Results (TF-IDF + XGBoost) ===\n")
+    header = f"{'Split':<12} {'Accuracy':<12} {'Macro F1':<12}"
+    print(header)
+    print("-" * len(header))
+
+    for split in ["validation", "test"]:
+        acc = metrics[split]["accuracy"]
+        f1 = metrics[split]["macro_f1"]
+        print(f"{split:<12} {acc:<12.4f} {f1:<12.4f}")
+
+    print("\n")
+
+
+
 if __name__ == "__main__":
-    train_baseline()
+    metrics = train_baseline()
+    print_results_table(metrics)
