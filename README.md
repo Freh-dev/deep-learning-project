@@ -218,7 +218,7 @@ Held-out test set: **51 scenarios**
 | Metric | Result |
 | :--- | ---: |
 | Accuracy | **96.08%** |
-| Macro-F1 | **96.35%** |
+| Macro-F1 | **96.29%** |
 | Weighted-F1 | **96.08%** |
 | Correct predictions | **49 / 51** |
 
