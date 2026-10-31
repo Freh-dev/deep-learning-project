@@ -73,7 +73,12 @@ Therefore, some label noise may exist, particularly between the **limited** and 
 The model results should be treated as experimental benchmark results rather than definitive legal decisions.
 
 ---
+### Data Sources and Licenses
 
+  - AI Act Evaluation Benchmark (Davvetas et al., 2026): CC BY 4.0.
+  - `faitholopade/aiact-openrag` (v1.0.0): structure, metadata and embeddings are CC BY 4.0. The EU legal text is reused under Commission Decision 2011/833/EU.
+  - The MIT License applies to the code in this repository.
+---
 ## Data Preprocessing
 
 The model input is created from four fields:
@@ -85,7 +90,6 @@ The model input is created from four fields:
 
 Preprocessing includes:
 
-- Unicode normalization (NFKC)
 - Whitespace cleanup
 - Label normalization
 - Schema validation
@@ -397,9 +401,25 @@ python -m pip install -r requirements.txt
 
 ---
 
-## Reproducible Workflow
+   ## Reproducible Workflow
 
-Run commands from the repository root.
+   The reported results come from the notebooks. Run them in this order from the `notebooks/` folder:
+
+   1. `01_eda_data_preparation.ipynb` (validates the data and saves the split in `data/processed/`)
+   2. `02_baseline_xgboost.ipynb`
+   3. `03_bert_model.ipynb` (needs `results/xgboost/` from step 2; a GPU is recommended)
+
+   The shared preprocessing (`src/data/preprocess.py`):
+
+   - Validates the 339 scenarios.
+   - Cleans the text.
+   - Creates the model input from the selected fields.
+   - Applies the same label mapping.
+   - Creates deterministic stratified train/validation/test splits.
+
+   Both models use the same saved split indices. The test set is reserved for final evaluation.
+
+   The scripts in `src/models/` are earlier command-line versions. They use different settings and are not used for the reported results.
 
 ### Load and validate the dataset
 
@@ -448,7 +468,7 @@ The notebooks in the `notebooks/` directory document the experiments, configurat
 | 1 | Team Registration | Aug 30 | Complete |
 | 2 | Proposal and Research | Sep 13 | Complete |
 | 3 | Data Collection and Analysis | Oct 4 | Complete |
-| 4 | Baseline Model | Nov 1 | In Progress |
+| 4 | Baseline Model | Nov 1 | Complete |
 | 5 | Final Model and Presentation | Nov 22 | Pending |
 | 6 | Written Report | Dec 6 | Pending |
 
