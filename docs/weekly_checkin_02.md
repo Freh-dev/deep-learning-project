@@ -1,5 +1,7 @@
 # Weekly Check-In 02
 
+> **Update:** the numbers in this check-in come from the early command-line scripts (BERT with 3 epochs, and an XGBoost script with different settings). The final results come from the notebooks `02_baseline_xgboost.ipynb` and `03_bert_model.ipynb` and are in `weekly_checkin_03.md` and the README.
+
 ## Current Goal
 
 Complete the BERT experiment, compare it with the XGBoost baseline, and prepare for the CARRT and evidence retrieval work.

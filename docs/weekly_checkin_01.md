@@ -37,13 +37,14 @@ Model input is built from four fields only:
 
 Preprocessing:
 
-- normalizes Unicode text (NFKC);
 - collapses whitespace and strips;
 - lowercases and normalizes label strings;
 - validates the schema and expected label set;
 - excludes `obligations` and `related_articles` to avoid target leakage.
 
 Since the input is text, no numeric scaling is applied.
+
+*Correction: an earlier version of this check-in listed Unicode normalization (NFKC). It was not applied. Preprocessing only collapses whitespace and strips the text.*
 
 ### 4. Data pipeline
 The same stratified split is used for both models:
@@ -57,7 +58,7 @@ The test set is kept separate until final evaluation.
 ### 5. Baseline progress
 The TF-IDF + XGBoost baseline runs on the shared pipeline.
 
-Current held-out **test** result (n=51):
+Held-out **test** result of the early baseline script (n=51). These numbers are superseded by the baseline notebook (see `weekly_checkin_03.md`):
 
 - Accuracy: 0.8431
 - Macro-F1: 0.8320
