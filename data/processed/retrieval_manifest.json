@@ -1,0 +1,13 @@
+{
+  "retrieval_model": "BAAI/bge-m3",
+  "top_k_saved": 10,
+  "corpus_types": [
+    "article",
+    "definition"
+  ],
+  "corpus_chunks": 590,
+  "database": "https://huggingface.co/datasets/faitholopade/aiact-openrag (release v1.0.0)",
+  "celex_id": "02024R1689-20240712",
+  "license": "EUR-Lex text (c) European Union, reuse permitted under Commission Decision 2011/833/EU",
+  "scenario_text_sha256": "2c72ad8ae1d40ad9a85f79a4570b51bd40874b0ccbc836213a2d8167c77eb8eb"
+}

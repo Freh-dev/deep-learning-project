@@ -1,0 +1,10 @@
+{
+  "data_commit": "127f845b3a5c4763cdcef9560c5770015e2e07a5",
+  "data_sha256_canonical_json": "811ba125a9a54072eaec727ea1503cf1f57416b14a7dc068583b86136c9c5edc",
+  "random_state": 42,
+  "split_sizes": {
+    "train": 237,
+    "validation": 51,
+    "test": 51
+  }
+}

@@ -1,14 +1,20 @@
-
-# Skip huge model files
-reports/bert_results/checkpoint-34/optimizer.pt
-reports/bert_results/checkpoint-34/model.safetensors
-
-# Skip entire checkpoint folder
-reports/bert_results/checkpoint-34/
-
-# Skip all model weight formats
+# model weights and training state (any folder)
 *.pt
+*.pth
 *.safetensors
+*.bin
+*.ckpt
 
+# BERT model folder and trainer folders written by the notebook
+results/bert/model/
+results/bert/trainer_runs/
+checkpoint-*/
 
-
+# Python and Jupyter files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store

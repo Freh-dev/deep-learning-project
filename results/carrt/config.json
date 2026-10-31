@@ -1,0 +1,30 @@
+{
+  "model_name": "bert-base-uncased",
+  "max_length": 64,
+  "hyperparameters": {
+    "epochs": 5,
+    "batch_size": 8,
+    "bert_learning_rate": 2e-05,
+    "new_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "rule_dim": 256,
+    "dropout": 0.1,
+    "article_loss_weight": 0.5
+  },
+  "best_epoch": 1,
+  "class_weights": {
+    "high-risk": 0.987500011920929,
+    "limited": 1.0042372941970825,
+    "minimal": 0.8586956262588501,
+    "prohibited": 1.209183692932129
+  },
+  "seed": 42,
+  "dataset_commit": "127f845b3a5c4763cdcef9560c5770015e2e07a5",
+  "retrieval_model": "BAAI/bge-m3",
+  "device": "CPU",
+  "versions": {
+    "torch": "2.14.0+cpu",
+    "transformers": "5.17.0",
+    "scikit-learn": "1.9.1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "validation": {
+    "accuracy": 0.7647058823529411,
+    "macro_f1": 0.7569387004870874,
+    "weighted_f1": 0.7580942495553501,
+    "accuracy_95_interval": [
+      0.632375118636542,
+      0.8599518740113747
+    ],
+    "rows": 51
+  },
+  "per_class": {
+    "high-risk": {
+      "precision": 0.6667,
+      "recall": 0.9231,
+      "f1-score": 0.7742,
+      "support": 13
+    },
+    "limited": {
+      "precision": 0.7857,
+      "recall": 0.9167,
+      "f1-score": 0.8462,
+      "support": 12
+    },
+    "minimal": {
+      "precision": 0.8333,
+      "recall": 0.6667,
+      "f1-score": 0.7407,
+      "support": 15
+    },
+    "prohibited": {
+      "precision": 0.8571,
+      "recall": 0.5455,
+      "f1-score": 0.6667,
+      "support": 11
+    }
+  }
+}

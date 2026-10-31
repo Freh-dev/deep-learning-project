@@ -1,0 +1,5 @@
+label_index,risk_level,training_count,weight
+0,high-risk,60,0.9875
+1,limited,59,1.0042373
+2,minimal,69,0.8586956
+3,prohibited,49,1.2091837
