@@ -1,0 +1,88 @@
+{
+  "validation": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "accuracy_95_interval": [
+      0.9299509861127319,
+      0.9999999999999999
+    ],
+    "rows": 51
+  },
+  "per_class": {
+    "high-risk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    },
+    "limited": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "minimal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "prohibited": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    }
+  },
+  "articles": {
+    "CARRT attention": {
+      "Hit@1": 0.5882352941176471,
+      "Hit@3": 0.9607843137254902,
+      "Hit@5": 1.0,
+      "Hit@10": 1.0,
+      "Recall@1": 0.12756604150914733,
+      "Recall@3": 0.35034157482221373,
+      "Recall@5": 0.4576270230885028,
+      "Recall@10": 0.6243908682929188,
+      "MRR": 0.7745098039215687,
+      "scenarios scored": 51.0
+    },
+    "Zero-shot similarity": {
+      "Hit@1": 0.09803921568627451,
+      "Hit@3": 0.3137254901960784,
+      "Hit@5": 0.5294117647058824,
+      "Hit@10": 0.8431372549019608,
+      "Recall@1": 0.011386035895839818,
+      "Recall@3": 0.03677417005253861,
+      "Recall@5": 0.13029274974803756,
+      "Recall@10": 0.27339069990099735,
+      "MRR": 0.2975722076341271,
+      "scenarios scored": 51.0
+    },
+    "Most frequent articles": {
+      "Hit@1": 0.5882352941176471,
+      "Hit@3": 0.9607843137254902,
+      "Hit@5": 0.9803921568627451,
+      "Hit@10": 1.0,
+      "Recall@1": 0.1591772044928593,
+      "Recall@3": 0.3389191420014321,
+      "Recall@5": 0.4041141903768098,
+      "Recall@10": 0.5670282482789775,
+      "MRR": 0.7751633986928104,
+      "scenarios scored": 51.0
+    },
+    "Class-specific frequent articles (true class, not a valid method)": {
+      "Hit@1": 0.9411764705882353,
+      "Hit@3": 1.0,
+      "Hit@5": 1.0,
+      "Hit@10": 1.0,
+      "Recall@1": 0.20258663094150148,
+      "Recall@3": 0.40138734380489666,
+      "Recall@5": 0.5693757317383198,
+      "Recall@10": 0.7430628735550887,
+      "MRR": 0.9705882352941176,
+      "scenarios scored": 51.0
+    }
+  }
+}
