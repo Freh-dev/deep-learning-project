@@ -11,9 +11,9 @@
 
 | Member | Contributions |
 | :--- | :--- |
-| **Frehiwot Haile** | Led the BERT deep-learning baseline and the CARRT final model |
-| **June Jarvis** | TF-IDF + XGBoost reference model, validation of results, support on the BERT and CARRT work, project documentation |
-| **Both** | EDA and data preparation, shared train/validation/test split |
+| **Frehiwot Haile** | Led the BERT deep-learning baseline. Led the CARRT final model |
+| **June Jarvis** | Developed the TF-IDF + XGBoost model. Led validation and evaluation. Supported the BERT and CARRT work |
+| **Both** | EDA and data preparation, shared train/validation/test split, project documentation |
 
 ---
 
