@@ -16,7 +16,7 @@ endobj
 endobj
 3 0 obj
 <<
-/Contents 46 0 R
+/Contents 4 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -31,7 +31,7 @@ endobj
 endobj
 4 0 obj
 <<
-/Length 2005
+/Length 2003
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -78,7 +78,7 @@ Q
 q
 1 0 0 1 57.84 56 cm
 q
-BT 1 0 0 1 0 1.5 Tm 9 TL /F1 6 Tf .4 .4 .4 rg 3.75 Ts (1) Tj /F1 7.5 Tf 0 Ts ( GitHub repository: https://github.com/uncc-dl/Fall-2026-DSBA-6165-Group-4) Tj T* ET
+BT 1 0 0 1 0 1.5 Tm 9 TL /F1 6 Tf .4 .4 .4 rg 3.75 Ts (1) Tj /F1 8 Tf 0 Ts ( GitHub repository: https://github.com/uncc-dl/Fall-2026-DSBA-6165-Group-4) Tj T* ET
 q .4 .4 .4 RG .5 w 0 14 m 120 14 l S Q
 Q
 Q
@@ -86,7 +86,7 @@ q
 1 0 0 1 57.84 557.6 cm
 Q
 q
-1 0 0 1 57.84 473.6 cm
+1 0 0 1 57.84 489.6 cm
 q
 BT 1 0 0 1 0 68.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Abstract.) Tj /F1 9.5 Tf ( This project examines whether a computer model can identify the EU AI Act risk category of an AI system) Tj T* (from a short description and suggest articles that may support the decision. We compared TF-IDF + XGBoost,) Tj T* (fine-tuned BERT, and CARRT, a BERT-based model that also attends to EU AI Act articles. The test accuracy was) Tj T* (76.5% for XGBoost and 96.1% for both transformer models. CARRT did not improve classification compared with) Tj T* (BERT, but it offered a ranked list of candidate articles. Its Recall@5 and Recall@10 were lower than a simple article) Tj T* (list based on CARRT's predicted risk category.) Tj T* ET
 Q
@@ -141,7 +141,7 @@ endobj
 endobj
 10 0 obj
 <<
-/Contents 11 0 R
+/Contents 46 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -303,7 +303,7 @@ endstream
 endobj
 16 0 obj
 <<
-/Contents 17 0 R
+/Contents 47 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -1026,7 +1026,7 @@ endstream
 endobj
 41 0 obj
 <<
-/Contents 42 0 R
+/Contents 48 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -1154,7 +1154,7 @@ endstream
 endobj
 43 0 obj
 <<
-/Contents 44 0 R
+/Contents 49 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -1296,7 +1296,7 @@ endobj
 endobj
 46 0 obj
 <<
-/Length 2003
+/Length 5984
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1304,118 +1304,468 @@ q
 BT /F1 8 Tf 9.6 TL ET
 .501961 .501961 .501961 rg
 BT 1 0 0 1 54 34.56 Tm (DSBA 6165 - Deep Learning Project) Tj T* ET
-BT 1 0 0 1 532.648 34.56 Tm (Page 1) Tj T* ET
+BT 1 0 0 1 532.648 34.56 Tm (Page 2) Tj T* ET
 Q
 q
-1 0 0 1 57.84 706.8 cm
-Q
-q
-1 0 0 1 57.84 658.8 cm
+1 0 0 1 57.84 722.2 cm
 q
 .121569 .305882 .47451 rg
-BT 1 0 0 1 0 28 Tm /F2 20 Tf 24 TL 43.66 0 Td (AI Regulatory Risk Detection and Evidence) Tj T* 162.26 0 Td (Retrieval) Tj T* -205.92 0 Td ET
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (1. Introduction) Tj T* ET
 Q
 Q
 q
-1 0 0 1 57.84 635.8 cm
+1 0 0 1 57.84 651.2 cm
 q
-.25098 .25098 .25098 rg
-BT 1 0 0 1 0 3 Tm /F1 10 Tf 13 TL 122.15 0 Td (A Comparison of TF-IDF + XGBoost, BERT, and CARRT) Tj T* -122.15 0 Td ET
+0 0 0 rg
+BT 1 0 0 1 0 55.5 Tm /F1 9.5 Tf 13 TL (The EU AI Act places AI systems into four broad categories: prohibited, high-risk, limited-risk, and minimal-risk. The) Tj T* (Act itself defines prohibited and high-risk conditions, but limited and minimal risk are categories used in this) Tj T* (benchmark rather than a complete tier system defined in the Act [2]. A team developing an AI product may need to) Tj T* (review the system description against many parts of the law. Doing this by hand takes time and requires careful legal) Tj T* (judgment.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 57.84 617.8 cm
-Q
+1 0 0 1 57.84 593.2 cm
 q
-1 0 0 1 57.84 604.8 cm
-q
-.25098 .25098 .25098 rg
-BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL 173.1 0 Td (Frehiwot Haile and June Jarvis) Tj /F1 6 Tf 3.75 Ts (1) Tj 0 Ts T* -173.1 0 Td ET
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Problem and motivation.) Tj /F1 9.5 Tf ( This project asks whether a model can provide an initial risk estimate and point reviewers) Tj T* (toward relevant articles. Faster screening could help legal, compliance, and product teams decide which systems) Tj T* (need a closer review. The model is only a research tool, however. It should not replace legal advice or a formal) Tj T* (compliance review.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 57.84 591.8 cm
+1 0 0 1 57.84 548.2 cm
 q
-.25098 .25098 .25098 rg
-BT 1 0 0 1 0 3 Tm /F1 10 Tf 13 TL 131.16 0 Td (DSBA 6165: Artificial Intelligence and Deep Learning) Tj T* -131.16 0 Td ET
+BT 1 0 0 1 0 29.5 Tm 13 TL 0 0 0 rg /F2 9.5 Tf (Research question.) Tj /F1 9.5 Tf ( Can adding an article-aware attention component to BERT improve risk classification compared) Tj T* /F1 9.5 Tf (with ordinary fine-tuned BERT? We also ask whether CARRT selects better supporting articles than simple baselines.) Tj T* /F1 9.5 Tf (CARRT adds this component on top of BERT rather than changing BERT's internal attention.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 57.84 56 cm
+1 0 0 1 57.84 477.2 cm
 q
-BT 1 0 0 1 0 1.5 Tm 9 TL /F1 6 Tf .4 .4 .4 rg 3.75 Ts (1) Tj /F1 8 Tf 0 Ts ( GitHub repository: https://github.com/uncc-dl/Fall-2026-DSBA-6165-Group-4) Tj T* ET
-q .4 .4 .4 RG .5 w 0 14 m 120 14 l S Q
+BT 1 0 0 1 0 55.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Related work.) Tj /F1 9.5 Tf ( Devlin and colleagues developed BERT, a transformer model that uses surrounding text to understand) Tj T* (words [6]. Chen and Guestrin developed XGBoost, a common and strong machine-learning method [7]. Previous) Tj T* (legal-language research shows that transformers can classify legal and regulatory text [3, 5]. Other work combines) Tj T* -0.123941 Tw (rules with learned models for compliance tasks [4]. The AI Act Evaluation Benchmark provides scenarios and legal text) Tj T* 0 Tw (for this project [1].) Tj T* ET
 Q
 Q
 q
-1 0 0 1 57.84 557.6 cm
+1 0 0 1 57.84 432.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm -0.055895 Tw 13 TL /F2 9.5 Tf 0 0 0 rg (Open questions.) Tj /F1 9.5 Tf ( A useful model should work with new wording, not only with phrases that appear in the training data.) Tj T* 0 Tw (It should also provide supporting articles that add information beyond a guessed risk category. Finally, because legal) Tj T* (labels can be difficult to define, results need to be checked carefully.) Tj T* ET
+Q
 Q
 q
-1 0 0 1 57.84 489.6 cm
+1 0 0 1 57.84 387.2 cm
 q
-BT 1 0 0 1 0 68.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Abstract.) Tj /F1 9.5 Tf ( This project examines whether a computer model can identify the EU AI Act risk category of an AI system) Tj T* (from a short description and suggest articles that may support the decision. We compared TF-IDF + XGBoost,) Tj T* (fine-tuned BERT, and CARRT, a BERT-based model that also attends to EU AI Act articles. The test accuracy was) Tj T* (76.5% for XGBoost and 96.1% for both transformer models. CARRT did not improve classification compared with) Tj T* (BERT, but it offered a ranked list of candidate articles. Its Recall@5 and Recall@10 were lower than a simple article) Tj T* (list based on CARRT's predicted risk category.) Tj T* ET
+BT 1 0 0 1 0 29.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Proposed approach.) Tj /F1 9.5 Tf ( We first built a TF-IDF and XGBoost baseline. We then fine-tuned BERT and developed) Tj T* (CARRT. CARRT keeps the BERT encoder but adds a small article-attention component. This component selects) Tj T* (supporting articles while the model also predicts a risk category.) Tj T* ET
 Q
+Q
+q
+1 0 0 1 57.84 362.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (2. Related Research) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 317.2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 29.5 Tm /F1 9.5 Tf 13 TL (Devlin and colleagues [6] showed that BERT can learn context from unlabeled text and be fine-tuned for classification) Tj T* -0.000417 Tw (tasks. Chen and Guestrin [7] provide XGBoost, a practical baseline that is also effective for relatively small tabular and) Tj T* 0 Tw (feature-based datasets.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 233.2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 68.5 Tm /F1 9.5 Tf 13 TL (Legal text introduces longer documents and terms that have formal meanings. Meghdadi and Inkpen [3] and Tuteja) Tj T* (and Gonzalez Jucla [5] used transformer-based approaches for legal classification and long-document selection.) Tj T* -0.060583 Tw (These studies support the use of contextual language models, although they did not solve EU AI Act risk classification.) Tj T* 0 Tw (Meghdadi and Inkpen reported 86\22688% on the LegalLens-2024 legal-violation tasks [3]. Ali and colleagues [4]) Tj T* (combined symbolic rules with explainable AI for GDPR and ePrivacy compliance and reported 97.9% accuracy with) Tj T* (article-level explanations.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 188.2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 29.5 Tm /F1 9.5 Tf 13 TL -0.131094 Tw (Davvetas and colleagues [1] provide the main dataset for this project. Their benchmark supplies system scenarios, risk) Tj T* 0 Tw -0.063029 Tw (labels, and AI Act article information. It evaluates NLP and retrieval-augmented methods, but does not train a classifier) Tj T* 0 Tw (on the scenarios to predict their risk tiers. Our project trains and compares classifiers for that task.) Tj T* ET
+Q
+Q
+ 
+q
+1 0 0 1 57.84 91.20 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 81.5 Tm 13 TL /F2 9.5 Tf (Background concepts.) Tj /F1 9.5 Tf ( TF-IDF describes a text by the importance of its words and word pairs and ignores word) Tj T* /F1 9.5 Tf (order. BERT [6] instead reads all words of a text together: an attention mechanism lets each word draw on the other) Tj T* /F1 9.5 Tf (words, and the model can be fine-tuned on a small labeled dataset. Tuteja and Gonzalez Jucla [5] show that) Tj T* /F1 9.5 Tf (selecting the most relevant paragraphs can help classify long legal text, which is related to our goal of selecting) Tj T* /F1 9.5 Tf (relevant articles. BGE-M3 [8] converts text into numeric embeddings, so that texts with similar meaning have similar) Tj T* /F1 9.5 Tf (vectors. Recall@k, defined in Section 4, measures how many of the correct articles appear among the top k) Tj T* /F1 9.5 Tf (suggestions.) Tj T* ET
+Q
+Q
+
+endstream
+endobj
+47 0 obj
+<<
+/Length 3948
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.501961 .501961 .501961 rg
+BT 1 0 0 1 54 34.56 Tm (DSBA 6165 - Deep Learning Project) Tj T* ET
+BT 1 0 0 1 532.648 34.56 Tm (Page 4) Tj T* ET
+Q
+q
+1 0 0 1 57.84 722.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (4. Methods) Tj T* ET
+Q
+Q
+q
+1 0 0 1 66.6 516.32 cm
+q
+478.8 0 0 200.88 0 0 cm
+/FormXob.24631b559a17bf0184a61fa27ef4b3fc Do
+Q
+Q
+q
+1 0 0 1 57.84 497.32 cm
+q
+BT 1 0 0 1 0 3.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Figure 2.) Tj /F1 9.5 Tf ( Overall project workflow.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 426.32 cm
+q
+BT 1 0 0 1 0 55.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (TF-IDF + XGBoost.) Tj /F1 9.5 Tf ( This first model turns words and word pairs into numeric features. We used XGBoost [7] with up) Tj T* (to 5,000 TF-IDF unigram and bigram features and removed common English words. XGBoost used up to 200 trees,) Tj T* (maximum depth 4, learning rate 0.05, and multi-class log-loss with class weights. Training stopped after 20 rounds) Tj T* (without validation improvement; the selected round was 51. This model provides a simple reference for the two neural) Tj T* (models.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 368.32 cm
+q
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Fine-tuned BERT.) Tj /F1 9.5 Tf ( Following Devlin et al. [6], we used the pre-trained bert-base-uncased model and added a) Tj T* (four-category classification layer. We used a maximum length of 64 tokens, batch size 8, learning rate 2e-5, and) Tj T* (weight decay 0.01. The model was trained for up to five epochs with AdamW and class-weighted cross-entropy. The) Tj T* (checkpoint with the best validation macro-F1 was retained; it was epoch 2.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 310.32 cm
+q
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (CARRT.) Tj /F1 9.5 Tf ( CARRT means Constraint-Aware Regulatory Risk Transformer. It uses the BERT encoder and adds a small) Tj T* (article-attention component. In this project, \223constraint-aware\224 means using article information from the Act as an) Tj T* (additional signal when weighting the scenario text. The component compares the system description with 113 EU AI) Tj T* (Act article vectors.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 174.32 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 120.5 Tm /F1 9.5 Tf 13 TL (CARRT uses BERT's last hidden states as token vectors and the raw [CLS] token as its summary vector; it does not) Tj T* (use BERT's pooler output. Each of the 113 articles has a fixed vector: the mean of the BGE-M3 embeddings of its) Tj T* (article text chunks from the aiact-openrag corpus [8, 9]. The [CLS] vector becomes a query over the article vectors.) Tj T* (Attention weights are the softmax of a scaled query-key score plus a learned multiple of the scenario-article similarity.) Tj T* -0.029972 Tw (The weighted article values form an evidence vector. This evidence vector then weights the BERT tokens, and a linear) Tj T* 0 Tw (layer combines the [CLS] vector, weighted tokens, and evidence vector to predict the risk level. Articles with the) Tj T* (highest weights are presented as candidate articles for further review. CARRT adds this article-aware path; it does) Tj T* (not replace BERT's original self-attention. Since the baseline uses BERT's pooler output, this comparison changes) Tj T* (both article-aware processing and the summary representation; it does not isolate article attention as the only) Tj T* (difference.) Tj T* ET
+Q
+Q
+ 
+q
+1 0 0 1 57.84 116.32 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf (Implementation.) Tj /F1 9.5 Tf ( All models were implemented in Python. The classical model used scikit-learn [11] and XGBoost) Tj T* /F1 9.5 Tf ([7]. BERT and CARRT used PyTorch [12] and the Hugging Face Transformers library [13] with the) Tj T* /F1 9.5 Tf (bert-base-uncased checkpoint [6]. The library versions recorded in the final CARRT notebook were PyTorch 2.14,) Tj T* /F1 9.5 Tf (Transformers 5.17, and scikit-learn 1.9.1.) Tj T* ET
+Q
+Q
+
+endstream
+endobj
+48 0 obj
+<<
+/Length 6376
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.501961 .501961 .501961 rg
+BT 1 0 0 1 54 34.56 Tm (DSBA 6165 - Deep Learning Project) Tj T* ET
+BT 1 0 0 1 532.648 34.56 Tm (Page 9) Tj T* ET
+Q
+q
+1 0 0 1 57.84 674.2 cm
+q
+BT 1 0 0 1 0 55.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Five-seed stability check.) Tj /F1 9.5 Tf ( We trained CARRT five times on the same fixed training and validation partitions, using) Tj T* (seeds 42, 1, 2, 3, and 4. We selected each run's checkpoint by validation macro-F1. All five runs scored 1.000) Tj T* (\(standard deviation 0.000\) on the same 51 validation scenarios. This checks sensitivity to random initialization, not) Tj T* (performance on five independent datasets; it does not replace the test results. A separate BERT seed check had) Tj T* (mean validation macro-F1 about 0.996.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 616.2 cm
+q
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Error concerns.) Tj /F1 9.5 Tf ( The 51-scenario test set is small. One scenario changes the reported accuracy by almost two) Tj T* (percentage points. The perfect validation scores may also reflect useful patterns in the LLM-generated data. Six) Tj T* (prohibited scenarios did not cite Article 5, showing that the benchmark article lists are not always complete or) Tj T* (consistent.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 591.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (7. Conclusions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 546.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Main conclusion.) Tj /F1 9.5 Tf ( BERT and CARRT both achieved 96.1% test accuracy and clearly outperformed TF-IDF +) Tj T* (XGBoost. CARRT did not improve risk classification over BERT. Therefore, the original proposal's expectation of a) Tj T* (classification gain was not supported.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 488.2 cm
+q
+BT 1 0 0 1 0 42.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (CARRT contribution.) Tj /F1 9.5 Tf ( CARRT provides a ranked list of candidate articles. It performed better than the) Tj T* (global-frequency and text-similarity baselines, but it did not outperform the predicted-class frequency baseline) Tj T* (\(Recall@5 44.3% vs. 53.7%; Recall@10 63.3% vs. 71.5%\). This suggests the current article ranking should next be) Tj T* (tested against expert-reviewed article labels and on a larger, domain-separated dataset.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 391.2 cm
+q
+BT 1 0 0 1 0 81.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (What we learned.) Tj /F1 9.5 Tf ( We learned how to prepare text data, compare a classical model with transformer models, select) Tj T* (checkpoints, and test a custom model against simpler baselines. An early BERT run used the default LABEL_0-to-3) Tj T* (mapping, so we caught that issue by checking the label order and reran it with the shared mapping. Early XGBoost) Tj T* (test scores also changed across scripts \(84.3% and 82.4%\) before the final notebook result of 76.5% was established) Tj T* (with fixed settings. During EDA we found that 99 of 112 domain values occurred in only one risk class, and a) Tj T* (domain-only lookup reached 72.5% test accuracy. That discovery changed how we interpreted the high transformer) Tj T* (scores: data shortcuts needed to be considered alongside model performance.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 255.2 cm
+q
+BT 1 0 0 1 0 120.5 Tm 13 TL /F2 9.5 Tf 0 0 0 rg (Limitations and future work.) Tj /F1 9.5 Tf ( The 51-row test set is small, and the labels and article lists are generated by an LLM) Tj T* (pipeline rather than checked by legal experts for every row. We did not run domain-free versions of BERT or CARRT.) Tj T* (A domain-only lookup reached 72.5% test accuracy, and strong validation performance does not guarantee that the) Tj T* (models will generalize to new systems or legal language. The BERT-versus-CARRT comparison also changes the) Tj T* (summary representation, not just the article-aware component. The benchmark article annotations were not) Tj T* (independently verified by legal experts. Reported classification accuracy measures agreement with the benchmark) Tj T* -0.125618 Tw (annotations; it does not establish that the predictions are legally correct. Future work should test that setting, normalize) Tj T* 0 Tw /F1 9.5 Tf (text consistently, use domain-grouped evaluation, and obtain expert-reviewed labels and article mappings. Because) Tj T* /F1 9.5 Tf (we checked the test results during development, the test set was not a completely independent final evaluation.) Tj T* /F1 9.5 Tf (Future work should use a new test set that is not reviewed during model development.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 230.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (8. Response to Feedback) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 198.2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (No feedback was given to our team during the proposal presentation. Since no proposal comments were received,) Tj T* (there were no specific changes to make in response to that presentation feedback.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 173.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (Team Contributions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 0 0 cm
+0.85098 0.905882 0.960784 rg
+63 67.20 111.6 101.00 re f
+0.65098 0.65098 0.65098 RG 0.5 w
+63 168.20 m 549 168.20 l S
+63 138.20 m 549 138.20 l S
+63 108.20 m 549 108.20 l S
+63 67.20 m 549 67.20 l S
+63 168.20 m 63 67.20 l S
+174.6 168.20 m 174.6 67.20 l S
+549 168.20 m 549 67.20 l S
+0 0 0 rg
+BT /F2 9 Tf 1 0 0 1 69 150.20 Tm (Frehiwot Haile) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 155.70 Tm (Led the BERT baseline \(notebook 03\) and the CARRT model \(notebook 05\), including its) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 144.70 Tm (article-attention components and training.) Tj ET
+BT /F2 9 Tf 1 0 0 1 69 120.20 Tm (June Jarvis) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 125.70 Tm (Built the TF-IDF + XGBoost reference model \(notebook 02\), validation and evaluation of) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 114.70 Tm (the model results, and supported the BERT and CARRT work.) Tj ET
+BT /F2 9 Tf 1 0 0 1 69 84.70 Tm (Both members) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 95.70 Tm (Completed the EDA and data preparation \(notebook 01\), created the shared train,) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 84.70 Tm (validation, and test split, wrote the documentation, and carried out the final model) Tj ET
+BT /F1 9 Tf 1 0 0 1 180.6 73.70 Tm (comparison \(notebook 06\).) Tj ET
+Q
+
+endstream
+endobj
+49 0 obj
+<<
+/Length 5250
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+BT /F1 8 Tf 9.6 TL ET
+.501961 .501961 .501961 rg
+BT 1 0 0 1 54 34.56 Tm (DSBA 6165 - Deep Learning Project) Tj T* ET
+BT 1 0 0 1 528.2 34.56 Tm (Page 10) Tj T* ET
+Q
+q
+1 0 0 1 57.84 722.2 cm
+q
+.121569 .305882 .47451 rg
+BT 1 0 0 1 0 3 Tm /F2 14 Tf 17 TL (References) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 677.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([1] Davvetas, A., Papademas, M., Ziouvelou, X., and Karkaletsis, V. \(2026\). ) Tj /F3 9.5 Tf (AI Act Evaluation Benchmark: An Open,) Tj T* (Transparent, and Reproducible Evaluation Dataset for NLP and RAG Systems.) Tj /F1 9.5 Tf ( arXiv:2603.09435.) Tj T* (https://arxiv.org/abs/2603.09435.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 673.2 cm
+Q
+q
+1 0 0 1 57.84 641.2 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([2] European Parliament and Council. \(2024\). ) Tj /F3 9.5 Tf (Regulation \(EU\) 2024/1689 of 13 June 2024 laying down harmonised) Tj T* (rules on artificial intelligence \(Artificial Intelligence Act\).) Tj /F1 9.5 Tf ( Official Journal of the European Union.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 637.2 cm
+Q
+q
+1 0 0 1 57.84 592.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([3] Meghdadi, N., and Inkpen, D. \(2024\). uOttawa at LegalLens-2024: Transformer-based Classification Experiments.) Tj T* (In ) Tj /F3 9.5 Tf (Proceedings of the Natural Legal Language Processing Workshop 2024) Tj /F1 9.5 Tf (, 42\22647. Association for Computational) Tj T* (Linguistics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 588.2 cm
+Q
+q
+1 0 0 1 57.84 543.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm -0.000739 Tw 13 TL /F1 9.5 Tf 0 0 0 rg ([4] Ali, F. A. R., Ahmed, S. A., Hasan, M. S., Sahi, S., Samir, M., Mahmod, S. A., and Ahmed, J. M. \(2025\). Automated) Tj T* 0 Tw (Regulatory Compliance Verification for GDPR and ePrivacy Directives Using Hybrid Rule-Based Systems and) Tj T* (Explainable AI Models. In ) Tj /F3 9.5 Tf (Proceedings of the 3rd International Conference on Cyber Resilience \(ICCR\)) Tj /F1 9.5 Tf (. IEEE.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 539.2 cm
+Q
+q
+1 0 0 1 57.84 494.2 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([5] Tuteja, M., and Gonzalez Jucla, D. \(2023\). Long Text Classification using Transformers with Paragraph Selection) Tj T* (Strategies. In ) Tj /F3 9.5 Tf (Proceedings of the Natural Legal Language Processing Workshop 2023) Tj /F1 9.5 Tf (, 17\22624. Association for) Tj T* (Computational Linguistics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 490.2 cm
+Q
+q
+1 0 0 1 57.84 458.2 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([6] Devlin, J., Chang, M.-W., Lee, K., and Toutanova, K. \(2019\). BERT: Pre-training of Deep Bidirectional) Tj T* (Transformers for Language Understanding. In ) Tj /F3 9.5 Tf (Proceedings of NAACL-HLT) Tj /F1 9.5 Tf (, 4171\2264186.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 454.2 cm
+Q
+q
+1 0 0 1 57.84 422.2 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([7] Chen, T., and Guestrin, C. \(2016\). XGBoost: A Scalable Tree Boosting System. In ) Tj /F3 9.5 Tf (Proceedings of the 22nd ACM) Tj T* (SIGKDD International Conference on Knowledge Discovery and Data Mining) Tj /F1 9.5 Tf (, 785\226794. ACM.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 418.2 cm
+Q
+q
+1 0 0 1 57.84 373.2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf /F1 9.5 Tf ([8] Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., and Liu, Z. \(2024\). M3-Embedding: Multi-Linguality,) Tj T* /F1 9.5 Tf (Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation. arXiv:2402.03216.) Tj T* /F1 9.5 Tf (https://arxiv.org/abs/2402.03216.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 369.2 cm
+Q
+q
+1 0 0 1 57.84 337.2 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([9] faitholopade/aiact-openrag. ) Tj /F3 9.5 Tf (EU AI Act text chunks, metadata, and embeddings) Tj /F1 9.5 Tf ( \(release v1.0.0, schema v2\)) Tj T* ([Dataset]. Hugging Face. https://huggingface.co/datasets/faitholopade/aiact-openrag \(accessed November 28, 2026\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 333.2 cm
+Q
+q
+1 0 0 1 57.84 301.2 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg ([10] McNemar, Q. \(1947\). Note on the sampling error of the difference between correlated proportions or percentages.) Tj T* /F3 9.5 Tf (Psychometrika) Tj /F1 9.5 Tf (, 12, 153\226157.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 297.2 cm
+Q
+ 
+q
+1 0 0 1 57.84 265.20 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf ([11] Pedregosa, F., et al. \(2011\). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research,) Tj T* /F1 9.5 Tf (12, 2825–2830.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 261.20 cm
+Q
+ 
+q
+1 0 0 1 57.84 229.20 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf ([12] Paszke, A., et al. \(2019\). PyTorch: An Imperative Style, High-Performance Deep Learning Library. In Advances) Tj T* /F1 9.5 Tf (in Neural Information Processing Systems 32.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 225.20 cm
+Q
+ 
+q
+1 0 0 1 57.84 180.20 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf ([13] Wolf, T., et al. \(2020\). Transformers: State-of-the-Art Natural Language Processing. In Proceedings of the 2020) Tj T* /F1 9.5 Tf (Conference on Empirical Methods in Natural Language Processing: System Demonstrations, 38–45. Association for) Tj T* /F1 9.5 Tf (Computational Linguistics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 57.84 176.20 cm
 Q
  
 
 endstream
 endobj
 xref
-0 47
+0 50
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000206 00000 n 
-0000000396 00000 n 
-0000002453 00000 n 
-0000002516 00000 n 
-0000002623 00000 n 
-0000002730 00000 n 
-0000002842 00000 n 
-0000002957 00000 n 
-0000003148 00000 n 
-0000008282 00000 n 
-0000008537 00000 n 
-0000010460 00000 n 
-0000072173 00000 n 
-0000072758 00000 n 
-0000073013 00000 n 
-0000076492 00000 n 
-0000152120 00000 n 
-0000152838 00000 n 
-0000153142 00000 n 
-0000153176 00000 n 
-0000158385 00000 n 
-0000158587 00000 n 
-0000275324 00000 n 
-0000276218 00000 n 
-0000399372 00000 n 
-0000399627 00000 n 
-0000401201 00000 n 
-0000474620 00000 n 
-0000475199 00000 n 
-0000475503 00000 n 
-0000477621 00000 n 
-0000570898 00000 n 
-0000571546 00000 n 
-0000647512 00000 n 
-0000648118 00000 n 
-0000648373 00000 n 
-0000652483 00000 n 
-0000733646 00000 n 
-0000734289 00000 n 
-0000734480 00000 n 
-0000740465 00000 n 
-0000740656 00000 n 
-0000744974 00000 n 
-0000745346 00000 n 
+0000000395 00000 n 
+0000002450 00000 n 
+0000002513 00000 n 
+0000002620 00000 n 
+0000002727 00000 n 
+0000002839 00000 n 
+0000002954 00000 n 
+0000003145 00000 n 
+0000008279 00000 n 
+0000008534 00000 n 
+0000010457 00000 n 
+0000072170 00000 n 
+0000072755 00000 n 
+0000073010 00000 n 
+0000076489 00000 n 
+0000152117 00000 n 
+0000152835 00000 n 
+0000153139 00000 n 
+0000153173 00000 n 
+0000158382 00000 n 
+0000158584 00000 n 
+0000275321 00000 n 
+0000276215 00000 n 
+0000399369 00000 n 
+0000399624 00000 n 
+0000401198 00000 n 
+0000474617 00000 n 
+0000475196 00000 n 
+0000475500 00000 n 
+0000477618 00000 n 
+0000570895 00000 n 
+0000571543 00000 n 
+0000647509 00000 n 
+0000648115 00000 n 
+0000648370 00000 n 
+0000652480 00000 n 
+0000733643 00000 n 
+0000734286 00000 n 
+0000734477 00000 n 
+0000740462 00000 n 
+0000740653 00000 n 
+0000744971 00000 n 
+0000745343 00000 n 
+0000751380 00000 n 
+0000755381 00000 n 
+0000761810 00000 n 
 trailer
 <<
-/Size 47
+/Size 50
 /Root 1 0 R
 /Info 45 0 R
 /ID [ <2b33f80b6fd727a85f7d5f7537d419b0> <2b33f80b6fd727a85f7d5f7537d419b0> ]
 >>
 startxref
-747402
+767113
 %%EOF
